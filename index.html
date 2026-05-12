@@ -1,0 +1,1106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shivam | AI/ML Engineer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f6f8fc;
+      --surface: #ffffff;
+      --surface-soft: #eef5ff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --primary: #2563eb;
+      --secondary: #0ea5e9;
+      --border: #dbe4f0;
+      --gradient: linear-gradient(135deg, #2563eb 0%, #0ea5e9 100%);
+      --shadow: 0 10px 30px rgba(37, 99, 235, 0.12);
+      --shadow-lg: 0 24px 60px rgba(37, 99, 235, 0.18);
+      --nav-height: 84px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: calc(var(--nav-height) + 12px);
+    }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top right, rgba(14, 165, 233, 0.12), transparent 30%),
+        radial-gradient(circle at left 15%, rgba(37, 99, 235, 0.10), transparent 28%),
+        linear-gradient(180deg, #f8fbff 0%, var(--bg) 100%);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image: radial-gradient(rgba(15, 23, 42, 0.035) 1px, transparent 1px);
+      background-size: 22px 22px;
+      opacity: 0.35;
+      z-index: 0;
+    }
+
+    a { color: inherit; }
+    img { max-width: 100%; display: block; }
+    button, input, textarea { font: inherit; }
+
+    nav, section, footer { position: relative; z-index: 1; }
+
+    nav {
+      position: fixed;
+      inset: 0 0 auto 0;
+      height: var(--nav-height);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0 5vw;
+      background: rgba(248, 251, 255, 0.88);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(219, 228, 240, 0.95);
+      transition: box-shadow 0.25s ease, background 0.25s ease;
+    }
+    nav.scrolled { box-shadow: var(--shadow); }
+
+    .nav-logo {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1.4rem;
+      letter-spacing: -0.05em;
+      text-decoration: none;
+      color: var(--primary);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      list-style: none;
+    }
+    .nav-links a {
+      text-decoration: none;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted);
+      position: relative;
+      transition: color 0.2s ease;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -0.35rem;
+      width: 100%;
+      height: 2px;
+      background: var(--primary);
+      border-radius: 999px;
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.2s ease;
+    }
+    .nav-links a:hover { color: var(--primary); }
+    .nav-links a:hover::after { transform: scaleX(1); }
+
+    .nav-cta,
+    .btn-primary,
+    .btn-secondary,
+    .form-submit {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      text-decoration: none;
+      border-radius: 999px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, color 0.2s ease;
+    }
+
+    .nav-cta {
+      padding: 0.72rem 1.15rem;
+      background: var(--gradient);
+      color: #fff !important;
+      font-size: 0.82rem !important;
+      font-weight: 700;
+      box-shadow: 0 10px 24px rgba(37, 99, 235, 0.24);
+    }
+    .nav-cta::after { display: none !important; }
+    .nav-cta:hover { transform: translateY(-2px); box-shadow: 0 16px 30px rgba(37, 99, 235, 0.28); }
+
+    .menu-btn {
+      display: none;
+      border: 0;
+      background: transparent;
+      color: var(--text);
+      font-size: 1.4rem;
+      cursor: pointer;
+      padding: 0.4rem;
+    }
+
+    .mobile-nav {
+      display: none;
+      position: fixed;
+      top: var(--nav-height);
+      left: 0;
+      right: 0;
+      padding: 1rem 5vw 1.4rem;
+      background: rgba(248, 251, 255, 0.97);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      flex-direction: column;
+      gap: 0.75rem;
+      z-index: 99;
+    }
+    .mobile-nav.open { display: flex; }
+    .mobile-nav a {
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 600;
+      padding: 0.45rem 0;
+      border-bottom: 1px solid rgba(219, 228, 240, 0.8);
+    }
+    .mobile-nav a:last-child { border-bottom: 0; }
+
+    section {
+      padding: 6.5rem 5vw;
+      scroll-margin-top: calc(var(--nav-height) + 12px);
+    }
+
+    #home {
+      min-height: 100vh;
+      padding-top: calc(var(--nav-height) + 3rem);
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .hero-blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(90px);
+      pointer-events: none;
+      opacity: 0.2;
+      animation: float 9s ease-in-out infinite alternate;
+    }
+    .hero-blob-1 { width: 500px; height: 500px; background: #2563eb; top: -140px; right: -140px; }
+    .hero-blob-2 { width: 320px; height: 320px; background: #0ea5e9; bottom: -100px; left: 3%; animation-delay: -2s; }
+    .hero-blob-3 { width: 220px; height: 220px; background: #60a5fa; top: 42%; left: 40%; animation-delay: -4s; }
+    @keyframes float {
+      from { transform: translate(0, 0) scale(1); }
+      to { transform: translate(36px, -28px) scale(1.06); }
+    }
+
+    .hero-content {
+      max-width: 760px;
+      opacity: 0;
+      transform: translateY(24px);
+      animation: fadeUp 0.8s ease forwards 0.15s;
+      position: relative;
+      z-index: 1;
+    }
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      margin-bottom: 1.3rem;
+      padding: 0.38rem 0.95rem;
+      border-radius: 999px;
+      font: 500 0.8rem 'JetBrains Mono', monospace;
+      color: var(--primary);
+      background: rgba(37, 99, 235, 0.08);
+      border: 1px solid rgba(37, 99, 235, 0.18);
+    }
+    .hero-badge::before {
+      content: '●';
+      color: #22c55e;
+      font-size: 0.55rem;
+      animation: pulse 1.6s ease-in-out infinite;
+    }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+
+    .hero-name {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(3.2rem, 8vw, 5.8rem);
+      line-height: 0.98;
+      letter-spacing: -0.05em;
+      margin-bottom: 0.7rem;
+      font-weight: 800;
+    }
+    .hero-name span { color: var(--primary); }
+
+    .hero-tagline {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(1.1rem, 2.2vw, 1.45rem);
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 1.25rem;
+    }
+    .typing-text {
+      color: var(--primary);
+      border-right: 2px solid var(--primary);
+      white-space: nowrap;
+      animation: blink 0.8s step-end infinite;
+    }
+    @keyframes blink { 50% { border-color: transparent; } }
+
+    .hero-desc {
+      max-width: 58ch;
+      font-size: 1.06rem;
+      color: var(--muted);
+      line-height: 1.85;
+      margin-bottom: 2.3rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .btn-primary,
+    .btn-secondary {
+      padding: 0.9rem 1.85rem;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+    .btn-primary {
+      background: var(--gradient);
+      color: #fff;
+      box-shadow: 0 12px 26px rgba(37, 99, 235, 0.25);
+    }
+    .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 18px 34px rgba(37, 99, 235, 0.32); }
+    .btn-secondary {
+      color: var(--primary);
+      border: 2px solid var(--primary);
+      background: rgba(255, 255, 255, 0.55);
+      backdrop-filter: blur(8px);
+    }
+    .btn-secondary:hover { transform: translateY(-2px); background: var(--primary); color: #fff; }
+
+    .stats-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+    .stat { display: flex; flex-direction: column; }
+    .stat-num {
+      font-family: 'Syne', sans-serif;
+      font-size: 2.2rem;
+      font-weight: 800;
+      line-height: 1;
+      color: var(--primary);
+      letter-spacing: -0.04em;
+    }
+    .stat-label {
+      margin-top: 0.2rem;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .hero-scroll {
+      position: absolute;
+      left: 50%;
+      bottom: 2rem;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--muted);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      animation: scrollBob 2s ease-in-out infinite;
+      z-index: 1;
+    }
+    @keyframes scrollBob { 0%, 100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(6px); } }
+    .scroll-line { width: 1px; height: 42px; background: linear-gradient(to bottom, var(--primary), transparent); }
+
+    .section-header {
+      margin-bottom: 3.2rem;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .section-header.visible { opacity: 1; transform: translateY(0); }
+
+    .section-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      margin-bottom: 0.6rem;
+      font: 500 0.78rem 'JetBrains Mono', monospace;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--primary);
+    }
+    .section-label::before { content: '//'; opacity: 0.45; }
+
+    .section-title {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.08;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+    }
+
+    .section-cta {
+      margin-top: 2.5rem;
+      text-align: center;
+    }
+
+    #about, #projects, #contact { background: rgba(255, 255, 255, 0.42); }
+    #skills, #education { background: transparent; }
+
+    .about-grid,
+    .contact-grid {
+      display: grid;
+      gap: 4rem;
+      align-items: center;
+      grid-template-columns: 1fr 1.25fr;
+    }
+    .about-avatar-wrap,
+    .about-content,
+    .contact-info,
+    .contact-form {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .about-avatar-wrap.visible,
+    .about-content.visible,
+    .contact-info.visible,
+    .contact-form.visible { opacity: 1; transform: translateY(0); }
+    .about-avatar-wrap { position: relative; }
+
+    .about-avatar {
+      aspect-ratio: 1;
+      border-radius: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(4rem, 12vw, 6rem);
+      font-weight: 800;
+      letter-spacing: -0.05em;
+      color: rgba(255, 255, 255, 0.92);
+      background: var(--gradient);
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      overflow: hidden;
+    }
+    .about-avatar::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(45deg, rgba(255,255,255,0.18), transparent 60%);
+    }
+
+    .about-accent-card {
+      position: absolute;
+      right: -1.2rem;
+      bottom: -1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 1rem 1.2rem;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.9);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
+      font-weight: 700;
+    }
+    .about-accent-card .icon { font-size: 1.4rem; }
+
+    .about-content p,
+    .contact-info p,
+    .timeline-desc,
+    .project-desc {
+      color: var(--muted);
+    }
+    .about-content p {
+      margin-bottom: 1rem;
+      font-size: 1.03rem;
+      line-height: 1.85;
+    }
+
+    .about-meta {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+    .meta-item,
+    .skill-category,
+    .project-card,
+    .timeline-card,
+    .cert-card,
+    .contact-link-item,
+    .form-input,
+    .form-textarea {
+      background: rgba(255,255,255,0.88);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+    .meta-item {
+      border-radius: 16px;
+      padding: 1rem 1.1rem;
+    }
+    .meta-label {
+      margin-bottom: 0.25rem;
+      font: 0.74rem 'JetBrains Mono', monospace;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+    .meta-value {
+      font-family: 'Syne', sans-serif;
+      font-size: 0.96rem;
+      font-weight: 700;
+    }
+
+    .skills-grid,
+    .projects-grid,
+    .cert-grid {
+      display: grid;
+      gap: 1.4rem;
+    }
+    .skills-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .projects-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .cert-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+    .skill-category,
+    .project-card,
+    .timeline-card,
+    .cert-card {
+      border-radius: 22px;
+      padding: 1.5rem;
+    }
+    .skill-category,
+    .project-card,
+    .cert-card,
+    .timeline-item {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.6s ease, transform 0.6s ease, box-shadow 0.25s ease;
+    }
+    .skill-category.visible,
+    .project-card.visible,
+    .cert-card.visible,
+    .timeline-item.visible { opacity: 1; transform: translateY(0); }
+    .project-card:hover,
+    .cert-card:hover,
+    .skill-category:hover { box-shadow: var(--shadow-lg); }
+
+    .skill-category { display: flex; flex-direction: column; gap: 0.9rem; }
+    .skill-cat-icon { font-size: 1.8rem; }
+    .skill-cat-title,
+    .project-title,
+    .timeline-title,
+    .cert-name {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+    .skill-cat-title { font-size: 1.05rem; }
+
+    .skill-item { display: grid; gap: 0.35rem; }
+    .skill-item-top { display: flex; justify-content: space-between; gap: 1rem; }
+    .skill-name { font-size: 0.9rem; font-weight: 600; }
+    .skill-pct { font: 600 0.78rem 'JetBrains Mono', monospace; color: var(--primary); }
+    .skill-bar {
+      height: 7px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: rgba(100, 116, 139, 0.14);
+    }
+    .skill-fill {
+      width: 0;
+      height: 100%;
+      border-radius: inherit;
+      background: var(--gradient);
+      transition: width 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .project-card { padding: 0; overflow: hidden; }
+    .project-thumb {
+      min-height: 180px;
+      display: grid;
+      place-items: center;
+      font-size: 3.4rem;
+    }
+    .project-thumb-1 { background: linear-gradient(135deg, #dbeafe, #bfdbfe); }
+    .project-thumb-2 { background: linear-gradient(135deg, #d1fae5, #a7f3d0); }
+    .project-thumb-3 { background: linear-gradient(135deg, #fce7f3, #fbcfe8); }
+    .project-body { padding: 1.3rem; }
+    .project-title { font-size: 1.05rem; margin-bottom: 0.45rem; }
+    .project-desc { font-size: 0.88rem; line-height: 1.7; margin-bottom: 1rem; }
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 1rem;
+    }
+    .tag {
+      padding: 0.28rem 0.7rem;
+      border-radius: 999px;
+      background: rgba(37, 99, 235, 0.1);
+      color: var(--primary);
+      font: 600 0.74rem 'JetBrains Mono', monospace;
+    }
+    .project-links { display: flex; gap: 0.8rem; }
+    .project-link {
+      text-decoration: none;
+      color: var(--primary);
+      font-size: 0.82rem;
+      font-weight: 700;
+      transition: color 0.2s ease, transform 0.2s ease;
+    }
+    .project-link:hover { color: var(--secondary); transform: translateX(2px); }
+
+    .timeline {
+      position: relative;
+      max-width: 780px;
+      padding-left: 2.5rem;
+    }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0.55rem;
+      width: 2px;
+      border-radius: 999px;
+      background: rgba(100, 116, 139, 0.2);
+    }
+    .timeline-item {
+      position: relative;
+      margin-bottom: 2.2rem;
+    }
+    .timeline-item.visible { transform: translateY(0); }
+    .timeline-dot {
+      position: absolute;
+      left: -2.5rem;
+      top: 0.35rem;
+      width: 14px;
+      height: 14px;
+      border-radius: 999px;
+      border: 3px solid #fff;
+      background: var(--gradient);
+      box-shadow: 0 0 0 2px var(--primary);
+    }
+    .timeline-card { padding: 1.4rem 1.5rem; }
+    .timeline-year {
+      margin-bottom: 0.3rem;
+      color: var(--primary);
+      font: 500 0.78rem 'JetBrains Mono', monospace;
+      letter-spacing: 0.05em;
+    }
+    .timeline-title { font-size: 1.08rem; margin-bottom: 0.2rem; }
+    .timeline-sub { font-size: 0.9rem; color: var(--muted); margin-bottom: 0.5rem; }
+    .timeline-desc { font-size: 0.88rem; line-height: 1.7; }
+
+    .cert-card {
+      text-align: center;
+      cursor: default;
+    }
+    .cert-card:nth-child(2) { transition-delay: 0.08s; }
+    .cert-card:nth-child(3) { transition-delay: 0.16s; }
+    .cert-card:nth-child(4) { transition-delay: 0.24s; }
+    .cert-icon { font-size: 2rem; margin-bottom: 0.55rem; }
+    .cert-name { font-size: 0.9rem; margin-bottom: 0.25rem; line-height: 1.3; }
+    .cert-issuer { font-size: 0.78rem; color: var(--muted); }
+
+    .contact-info p {
+      font-size: 1.04rem;
+      line-height: 1.85;
+      margin-bottom: 1.8rem;
+    }
+    .contact-links { display: flex; flex-direction: column; gap: 1rem; }
+    .contact-link-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem 1.2rem;
+      border-radius: 16px;
+      text-decoration: none;
+      transition: transform 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+    .contact-link-item:hover {
+      transform: translateY(-2px);
+      border-color: rgba(37, 99, 235, 0.42);
+      color: var(--primary);
+    }
+    .contact-link-icon {
+      width: 2rem;
+      text-align: center;
+      font-size: 1.25rem;
+    }
+    .contact-link-text { font-weight: 600; font-size: 0.96rem; }
+
+    .contact-form { display: grid; gap: 1.1rem; }
+    .form-group { display: grid; gap: 0.45rem; }
+    .form-label {
+      font-size: 0.84rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+    .form-input,
+    .form-textarea {
+      width: 100%;
+      border-radius: 14px;
+      padding: 0.9rem 1rem;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+    }
+    .form-input:focus,
+    .form-textarea:focus {
+      border-color: rgba(37, 99, 235, 0.5);
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.10);
+    }
+    .form-textarea { min-height: 140px; resize: vertical; }
+    .form-submit {
+      width: 100%;
+      border: 0;
+      padding: 1rem 1.1rem;
+      background: var(--gradient);
+      color: #fff;
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1rem;
+      cursor: pointer;
+      box-shadow: 0 12px 24px rgba(37, 99, 235, 0.24);
+    }
+    .form-submit:hover { transform: translateY(-2px); box-shadow: 0 18px 30px rgba(37, 99, 235, 0.3); }
+
+    footer {
+      padding: 2rem 5vw 2.4rem;
+      text-align: center;
+      color: rgba(255,255,255,0.72);
+      background: #0f172a;
+      font-size: 0.9rem;
+    }
+    footer span { color: #7dd3fc; font-weight: 700; }
+
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: rgba(219, 228, 240, 0.9); }
+    ::-webkit-scrollbar-thumb { background: linear-gradient(180deg, #2563eb, #0ea5e9); border-radius: 999px; }
+
+    @media (max-width: 1100px) {
+      .skills-grid, .projects-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .cert-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .about-grid, .contact-grid { grid-template-columns: 1fr; }
+      .about-avatar { max-width: 340px; margin: 0 auto; }
+      .about-avatar-wrap { display: flex; justify-content: center; }
+    }
+
+    @media (max-width: 760px) {
+      nav { padding: 0 4vw; }
+      .nav-links { display: none; }
+      .nav-cta { display: none; }
+      .menu-btn { display: inline-flex; align-items: center; justify-content: center; }
+      section { padding: 5.5rem 4vw; }
+      .skills-grid, .projects-grid, .cert-grid { grid-template-columns: 1fr; }
+      .stats-strip { gap: 1.25rem; }
+      .hero-scroll { bottom: 1.25rem; }
+    }
+
+    @media (max-width: 560px) {
+      .hero-name { font-size: 3rem; }
+      .hero-actions { flex-direction: column; align-items: stretch; }
+      .btn-primary, .btn-secondary { width: 100%; }
+      .about-meta { grid-template-columns: 1fr; }
+      .timeline { padding-left: 2rem; }
+      .timeline-dot { left: -2rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav id="navbar">
+    <a href="#home" class="nav-logo">SH/</a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="mailto:shivam@example.com?subject=Resume%20Request" class="nav-cta">⬇ Resume</a></li>
+    </ul>
+    <button class="menu-btn" type="button" aria-label="Toggle navigation menu" onclick="toggleMenu()">☰</button>
+  </nav>
+
+  <div class="mobile-nav" id="mobileNav">
+    <a href="#about" onclick="toggleMenu()">About</a>
+    <a href="#skills" onclick="toggleMenu()">Skills</a>
+    <a href="#projects" onclick="toggleMenu()">Projects</a>
+    <a href="#education" onclick="toggleMenu()">Education</a>
+    <a href="#contact" onclick="toggleMenu()">Contact</a>
+    <a href="mailto:shivam@example.com?subject=Resume%20Request">⬇ Download Resume</a>
+  </div>
+
+  <section id="home">
+    <div class="hero-blob hero-blob-1"></div>
+    <div class="hero-blob hero-blob-2"></div>
+    <div class="hero-blob hero-blob-3"></div>
+
+    <div class="hero-content">
+      <div class="hero-badge">Available for Opportunities</div>
+      <h1 class="hero-name">Hi, I'm<br /><span>Shivam.</span></h1>
+      <p class="hero-tagline"><span class="typing-text" id="typingEl"></span></p>
+      <p class="hero-desc">
+        A passionate AI/ML engineer and final-year student building intelligent systems that bridge the gap between cutting-edge research and real-world impact.
+      </p>
+      <div class="hero-actions">
+        <a href="#projects" class="btn-primary">⚡ View My Work</a>
+        <a href="#contact" class="btn-secondary">✉ Get In Touch</a>
+      </div>
+      <div class="stats-strip">
+        <div class="stat"><span class="stat-num">8+</span><span class="stat-label">Projects Built</span></div>
+        <div class="stat"><span class="stat-num">5+</span><span class="stat-label">Certifications</span></div>
+        <div class="stat"><span class="stat-num">3+</span><span class="stat-label">Tech Stacks</span></div>
+      </div>
+    </div>
+
+    <div class="hero-scroll">
+      <div class="scroll-line"></div>
+      <span>Scroll</span>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="section-header">
+      <div class="section-label">About Me</div>
+      <h2 class="section-title">The person<br />behind the code.</h2>
+    </div>
+
+    <div class="about-grid">
+      <div class="about-avatar-wrap">
+        <div class="about-avatar">SH</div>
+        <div class="about-accent-card">
+          <span class="icon">🤖</span>
+          <div>
+            <div style="font-size:0.73rem;color:var(--muted);font-family:'JetBrains Mono',monospace;letter-spacing:0.08em;">SPECIALISATION</div>
+            <div>AI / ML Engineer</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-content">
+        <p>
+          I'm <strong>Shivam</strong>, a final-year B.Tech student specialising in Artificial Intelligence and Machine Learning (AIML 4B, Roll No: 2K25CSUL01005). I thrive at the intersection of data, algorithms, and human-centred design.
+        </p>
+        <p>
+          My journey in AI began with a curiosity about how machines can learn and adapt — that curiosity has since evolved into a drive to build solutions that are not just technically sound, but genuinely useful. From computer vision to natural language processing, I love exploring the full spectrum of ML applications.
+        </p>
+        <p>
+          🎯 <strong>Career Goal:</strong> To design and deploy scalable AI systems at the forefront of innovation, while contributing to open-source communities and collaborative research that pushes the boundaries of what's possible.
+        </p>
+
+        <div class="about-meta">
+          <div class="meta-item"><div class="meta-label">Institution</div><div class="meta-value">B.Tech — AI/ML</div></div>
+          <div class="meta-item"><div class="meta-label">Roll No</div><div class="meta-value">2K25CSUL01005</div></div>
+          <div class="meta-item"><div class="meta-label">Class</div><div class="meta-value">AIML 4B</div></div>
+          <div class="meta-item"><div class="meta-label">Location</div><div class="meta-value">India 🇮🇳</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="section-header">
+      <div class="section-label">Skills</div>
+      <h2 class="section-title">My technical<br />arsenal.</h2>
+    </div>
+
+    <div class="skills-grid">
+      <div class="skill-category">
+        <div class="skill-cat-icon">🐍</div>
+        <div class="skill-cat-title">Programming</div>
+        <div class="skill-item"><div class="skill-item-top"><span class="skill-name">Python</span><span class="skill-pct">92%</span></div><div class="skill-bar"><div class="skill-fill" data-pct="92"></div></div></div>
+        <div class="skill-item"><div class="skill-item-top"><span class="skill-name">JavaScript</span><span class="skill-pct">78%</span></div><div class="skill-bar"><div class="skill-fill" data-pct="78"></div></div></div>
+        <div class="skill-item"><div class="skill-item-top"><span class="skill-name">C / C++</span><span class="skill-pct">70%</span></div><div class="skill-bar"><div class="skill-fill" data-pct="70"></div></div></div>
+        <div class="skill-item"><div class="skill-item-top"><span class="skill-name">SQL</span><span class="skill-pct">80%</span></div><div class="skill-bar"><div class="skill-fill" data-pct="80"></div></div></div>
+      </div>
+
+      <div class="skill-category">
+        <div class="skill-cat-icon">🧠</div>
+        <div class="skill-cat-title">Machine Learning</div>
+        <div class="skill-item"><div class="skill-item-top"><span class="skill-name">TensorFlow / Keras</span><span class="skill-pct">85%</span></div><div class="skill-bar"><div class="skill-fill" data-pct="85"></div></div></div>
+        <div class="skill-item"><div class="skill-item-top"><span class="skill-name">PyTorch</span><span class="skill-pct">75%</span></div><div class="skill-bar"><div class="skill-fill" data-pct="75"></div></div></div>
+        <div class="skill-item"><div class="skill-item-top"><span class="skill-name">Scikit-Learn</span><span class="skill-pct">88%</span></div><div class="skill-bar"><div class="skill-fill" data-pct="88"></div></div></div>
+        <div class="skill-item"><div class="skill-item-top"><span class="skill-name">OpenCV</span><span class="skill-pct">72%</span></div><div class="skill-bar"><div class="skill-fill" data-pct="72"></div></div></div>
+      </div>
+
+      <div class="skill-category">
+        <div class="skill-cat-icon">🌐</div>
+        <div class="skill-cat-title">Web Development</div>
+        <div class="skill-item"><div class="skill-item-top"><span class="skill-name">HTML / CSS</span><span class="skill-pct">88%</span></div><div class="skill-bar"><div class="skill-fill" data-pct="88"></div></div></div>
+        <div class="skill-item"><div class="skill-item-top"><span class="skill-name">React.js</span><span class="skill-pct">72%</span></div><div class="skill-bar"><div class="skill-fill" data-pct="72"></div></div></div>
+        <div class="skill-item"><div class="skill-item-top"><span class="skill-name">Flask / FastAPI</span><span class="skill-pct">80%</span></div><div class="skill-bar"><div class="skill-fill" data-pct="80"></div></div></div>
+        <div class="skill-item"><div class="skill-item-top"><span class="skill-name">REST APIs</span><span class="skill-pct">78%</span></div><div class="skill-bar"><div class="skill-fill" data-pct="78"></div></div></div>
+      </div>
+
+      <div class="skill-category">
+        <div class="skill-cat-icon">📊</div>
+        <div class="skill-cat-title">Data & Analytics</div>
+        <div class="skill-item"><div class="skill-item-top"><span class="skill-name">Pandas / NumPy</span><span class="skill-pct">90%</span></div><div class="skill-bar"><div class="skill-fill" data-pct="90"></div></div></div>
+        <div class="skill-item"><div class="skill-item-top"><span class="skill-name">Matplotlib / Seaborn</span><span class="skill-pct">85%</span></div><div class="skill-bar"><div class="skill-fill" data-pct="85"></div></div></div>
+        <div class="skill-item"><div class="skill-item-top"><span class="skill-name">Power BI</span><span class="skill-pct">68%</span></div><div class="skill-bar"><div class="skill-fill" data-pct="68"></div></div></div>
+      </div>
+
+      <div class="skill-category">
+        <div class="skill-cat-icon">☁️</div>
+        <div class="skill-cat-title">Cloud & DevOps</div>
+        <div class="skill-item"><div class="skill-item-top"><span class="skill-name">Git / GitHub</span><span class="skill-pct">88%</span></div><div class="skill-bar"><div class="skill-fill" data-pct="88"></div></div></div>
+        <div class="skill-item"><div class="skill-item-top"><span class="skill-name">Docker</span><span class="skill-pct">65%</span></div><div class="skill-bar"><div class="skill-fill" data-pct="65"></div></div></div>
+        <div class="skill-item"><div class="skill-item-top"><span class="skill-name">AWS Basics</span><span class="skill-pct">60%</span></div><div class="skill-bar"><div class="skill-fill" data-pct="60"></div></div></div>
+      </div>
+
+      <div class="skill-category">
+        <div class="skill-cat-icon">🔬</div>
+        <div class="skill-cat-title">AI Specialties</div>
+        <div class="skill-item"><div class="skill-item-top"><span class="skill-name">NLP / LLMs</span><span class="skill-pct">78%</span></div><div class="skill-bar"><div class="skill-fill" data-pct="78"></div></div></div>
+        <div class="skill-item"><div class="skill-item-top"><span class="skill-name">Computer Vision</span><span class="skill-pct">80%</span></div><div class="skill-bar"><div class="skill-fill" data-pct="80"></div></div></div>
+        <div class="skill-item"><div class="skill-item-top"><span class="skill-name">Deep Learning</span><span class="skill-pct">82%</span></div><div class="skill-bar"><div class="skill-fill" data-pct="82"></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="section-header">
+      <div class="section-label">Projects</div>
+      <h2 class="section-title">Things I've<br />built.</h2>
+    </div>
+
+    <div class="projects-grid">
+      <article class="project-card">
+        <div class="project-thumb project-thumb-1">🤖</div>
+        <div class="project-body">
+          <div class="project-title">AI Sentiment Analyser</div>
+          <div class="project-desc">A real-time sentiment analysis tool using BERT fine-tuned on multi-domain datasets. Classifies tweets, reviews, and articles with 94% accuracy.</div>
+          <div class="project-tags"><span class="tag">Python</span><span class="tag">BERT</span><span class="tag">HuggingFace</span><span class="tag">Flask</span></div>
+          <div class="project-links"><a href="#contact" class="project-link">⟶ GitHub</a><a href="#contact" class="project-link">⟶ Live Demo</a></div>
+        </div>
+      </article>
+
+      <article class="project-card">
+        <div class="project-thumb project-thumb-2">👁️</div>
+        <div class="project-body">
+          <div class="project-title">Plant Disease Detector</div>
+          <div class="project-desc">CNN-powered mobile-friendly app that identifies 38 plant diseases from leaf images. Deployed with TensorFlow Lite for edge inference.</div>
+          <div class="project-tags"><span class="tag">TensorFlow</span><span class="tag">CNN</span><span class="tag">OpenCV</span><span class="tag">React</span></div>
+          <div class="project-links"><a href="#contact" class="project-link">⟶ GitHub</a><a href="#contact" class="project-link">⟶ Live Demo</a></div>
+        </div>
+      </article>
+
+      <article class="project-card">
+        <div class="project-thumb project-thumb-3">📈</div>
+        <div class="project-body">
+          <div class="project-title">Stock Price Predictor</div>
+          <div class="project-desc">LSTM-based time-series model with 85%+ directional accuracy. Includes an interactive Streamlit dashboard with live NSE data feeds.</div>
+          <div class="project-tags"><span class="tag">LSTM</span><span class="tag">Streamlit</span><span class="tag">Pandas</span><span class="tag">NSE API</span></div>
+          <div class="project-links"><a href="#contact" class="project-link">⟶ GitHub</a><a href="#contact" class="project-link">⟶ Live Demo</a></div>
+        </div>
+      </article>
+    </div>
+
+    <div class="section-cta">
+      <a href="#projects" class="btn-secondary">View All Projects →</a>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="section-header">
+      <div class="section-label">Education & Certifications</div>
+      <h2 class="section-title">Academic<br />journey.</h2>
+    </div>
+
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-card">
+          <div class="timeline-year">2022 — Present</div>
+          <div class="timeline-title">B.Tech — Artificial Intelligence &amp; Machine Learning</div>
+          <div class="timeline-sub">AIML 4B · Roll No: 2K25CSUL01005</div>
+          <div class="timeline-desc">Specialising in deep learning, computer vision, NLP, and intelligent systems. Active member of the college AI/ML club and hackathon team.</div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-card">
+          <div class="timeline-year">2020 — 2022</div>
+          <div class="timeline-title">Higher Secondary Education (PCM + CS)</div>
+          <div class="timeline-sub">CBSE Board · 92.4%</div>
+          <div class="timeline-desc">Achieved distinction in Physics, Chemistry, Mathematics, and Computer Science. Developed foundational programming skills in Python and C++.</div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-card">
+          <div class="timeline-year">2008 — 2020</div>
+          <div class="timeline-title">Secondary School Education</div>
+          <div class="timeline-sub">CBSE Board · 91.0%</div>
+          <div class="timeline-desc">Consistently ranked in top 5% of the class. Won multiple inter-school science competitions.</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top: 4rem;">
+      <div class="section-label" style="margin-bottom: 1.2rem;">Certifications</div>
+      <div class="cert-grid">
+        <div class="cert-card"><div class="cert-icon">🎓</div><div class="cert-name">Machine Learning Specialisation</div><div class="cert-issuer">Andrew Ng · Coursera</div></div>
+        <div class="cert-card"><div class="cert-icon">🏆</div><div class="cert-name">Deep Learning Specialisation</div><div class="cert-issuer">deeplearning.ai · Coursera</div></div>
+        <div class="cert-card"><div class="cert-icon">☁️</div><div class="cert-name">AWS Cloud Practitioner</div><div class="cert-issuer">Amazon Web Services</div></div>
+        <div class="cert-card"><div class="cert-icon">🐍</div><div class="cert-name">Python for Data Science</div><div class="cert-issuer">IBM · Coursera</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="section-header">
+      <div class="section-label">Contact</div>
+      <h2 class="section-title">Let's build<br />something great.</h2>
+    </div>
+
+    <div class="contact-grid">
+      <div class="contact-info">
+        <p>Whether you have an exciting project, an internship opportunity, or just want to chat about AI/ML — my inbox is always open. I typically reply within 24 hours.</p>
+        <div class="contact-links">
+          <a href="mailto:shivam@example.com" class="contact-link-item"><span class="contact-link-icon">✉</span><span class="contact-link-text">shivam@example.com</span></a>
+          <a href="https://www.linkedin.com/in/shivam" target="_blank" rel="noreferrer" class="contact-link-item"><span class="contact-link-icon">🔗</span><span class="contact-link-text">linkedin.com/in/shivam</span></a>
+          <a href="https://github.com/shivam" target="_blank" rel="noreferrer" class="contact-link-item"><span class="contact-link-icon">🐙</span><span class="contact-link-text">github.com/shivam</span></a>
+          <a href="https://x.com/shivam_aiml" target="_blank" rel="noreferrer" class="contact-link-item"><span class="contact-link-icon">🐦</span><span class="contact-link-text">@shivam_aiml</span></a>
+        </div>
+      </div>
+
+      <div class="contact-form">
+        <div class="form-group">
+          <label class="form-label" for="name">Your Name</label>
+          <input class="form-input" id="name" type="text" placeholder="John Doe" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="email">Email Address</label>
+          <input class="form-input" id="email" type="email" placeholder="john@example.com" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="subject">Subject</label>
+          <input class="form-input" id="subject" type="text" placeholder="Project / Internship / Collaboration" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="message">Message</label>
+          <textarea class="form-textarea" id="message" placeholder="Tell me about your idea..."></textarea>
+        </div>
+        <button class="form-submit" type="button" onclick="handleSubmit(this)">Send Message ⟶</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>Crafted with ❤️ by <span>Shivam</span> · AIML 4B · 2K25CSUL01005 · © 2025</p>
+  </footer>
+
+  <script>
+    const phrases = [
+      'AI/ML Engineer.',
+      'Deep Learning Enthusiast.',
+      'Python Developer.',
+      'Problem Solver.',
+      'Research Explorer.'
+    ];
+
+    const typingEl = document.getElementById('typingEl');
+    let phraseIdx = 0;
+    let charIdx = 0;
+    let deleting = false;
+
+    function type() {
+      const phrase = phrases[phraseIdx];
+
+      if (!deleting) {
+        charIdx += 1;
+        typingEl.textContent = phrase.slice(0, charIdx);
+        if (charIdx >= phrase.length) {
+          deleting = true;
+          setTimeout(type, 1600);
+          return;
+        }
+      } else {
+        charIdx -= 1;
+        typingEl.textContent = phrase.slice(0, charIdx);
+        if (charIdx <= 0) {
+          deleting = false;
+          phraseIdx = (phraseIdx + 1) % phrases.length;
+        }
+      }
+
+      setTimeout(type, deleting ? 60 : 95);
+    }
+    type();
+
+    window.addEventListener('scroll', () => {
+      document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 12);
+    }, { passive: true });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+
+        entry.target.classList.add('visible');
+
+        if (entry.target.classList.contains('skill-category')) {
+          entry.target.querySelectorAll('.skill-fill').forEach((bar) => {
+            bar.style.width = `${bar.dataset.pct}%`;
+          });
+        }
+
+        observer.unobserve(entry.target);
+      });
+    }, { threshold: 0.18 });
+
+    document.querySelectorAll(
+      '.section-header, .about-avatar-wrap, .about-content, .skill-category, .project-card, .timeline-item, .cert-card, .contact-info, .contact-form'
+    ).forEach((element) => observer.observe(element));
+
+    function toggleMenu() {
+      document.getElementById('mobileNav').classList.toggle('open');
+    }
+
+    function handleSubmit(button) {
+      const originalText = button.textContent;
+      button.textContent = '✓ Message Sent!';
+      button.style.background = 'linear-gradient(135deg, #22c55e, #16a34a)';
+      button.style.boxShadow = '0 12px 24px rgba(34, 197, 94, 0.28)';
+
+      setTimeout(() => {
+        button.textContent = originalText;
+        button.style.background = '';
+        button.style.boxShadow = '';
+      }, 2800);
+    }
+  </script>
+</body>
+</html>
